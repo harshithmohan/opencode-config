@@ -17,14 +17,6 @@
   "lsp": true,
   "formatter": true,
   "shell": "/bin/bash",
-  "agents": {
-    "explore": {
-      "disabled": true
-    },
-    "general": {
-      "disabled": true
-    }
-  },
   "permissions": [
     {
       "action": "read",
@@ -281,5 +273,13 @@
       "resource": "killall *",
       "effect": "ask"
     }
-  ]
+  ],
+  "agents": {
+    "explore": {
+      "disabled": true
+    },
+    "general": {
+      "disabled": true
+    }
+  }
 }
