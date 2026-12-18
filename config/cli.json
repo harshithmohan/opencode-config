@@ -4,6 +4,9 @@
     "app.exit": "ctrl+d,<leader>q",
     "session.interrupt": "ctrl+c,escape"
   },
+  "plugins": [
+    "oh-my-opencode-slim"
+  ],
   "diffs": {
     "wrap": "word"
   },
@@ -13,7 +16,8 @@
     "thinking": "show",
     "markdown": "rendered",
     "verbosity": "high",
-    "permissions": "prompt"
+    "permissions": "prompt",
+    "tps": true
   },
   "animations": true,
   "tabs": {
