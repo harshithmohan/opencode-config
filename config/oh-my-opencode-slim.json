@@ -33,7 +33,10 @@
           { "id": "opencode-go/glm-5.3-flash", "variant": "high" }
         ],
         "skills": [],
-        "mcps": []
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ]
       },
       "designer": {
         "model": [

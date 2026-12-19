@@ -21,6 +21,7 @@ config/
   opencode.json                 Core config (plugins, permissions, agent disables)
   oh-my-opencode-slim.json      Agent/model roster for the oh-my-opencode-slim plugin
   cli.json                      CLI config — keybinds and UI settings
+  opencode-mem.jsonc            opencode-mem plugin settings — persistent memory + auto-capture
   opencode-quota/
     quota-toast.json            Quota plugin settings
 commands/
@@ -52,7 +53,7 @@ This copies `config/` into `~/.config/opencode/` and commands into `~/.config/op
 
 ## Plugins
 
-The config loads six plugins (installed automatically by opencode on first launch):
+The config loads seven plugins (installed automatically by opencode on first launch):
 
 - **[`billion-context`](https://github.com/ranxianglei/billion-context/)** — Active Context Pruning. Replaces the old ACP plugin with a modern context-compression architecture. Requires `compaction.auto: false`.
 - **[`opencode-handoff`](https://github.com/joshuadavidthomas/opencode-handoff)** — session handoff. `/handoff <goal>` analyzes the conversation, generates a focused continuation prompt with `@file` references, and starts a new session. Includes `read_session` tool access for fetching previous session transcripts.
@@ -60,6 +61,7 @@ The config loads six plugins (installed automatically by opencode on first launc
 - **[`@slkiser/opencode-quota`](https://github.com/slkiser/opencode-quota)** — quota tracking and toast notifications. Settings in `config/opencode-quota/quota-toast.json`.
 - **[`opencode-status-indicator`](https://github.com/harshithmohan/opencode-status-indicator)** — TUI status indicator showing whether the active request is **prefilling** or **decoding** (Claude-Code style), loaded from `config/opencode.json`.
 - **[`opencode-tps-meter@latest`](https://github.com/ChiR24/opencode-tps-meter)** — live tokens-per-second meter for the CLI, loaded from `config/opencode.json`. Custom keybinds (`ctrl+d`/`<leader>q` exit, `ctrl+c`/`escape` interrupt) live in `config/cli.json`.
+- **[`opencode-mem`](https://github.com/tickernelz/opencode-mem)** — persistent memory for coding agents using local Turso vector search. Auto-captures idle-session summaries, recalls relevant memories into new prompts, and learns a user profile; its LLM calls reuse the authenticated `opencode-go` provider. Settings in `config/opencode-mem.jsonc`, with a management web UI on `localhost:4747`.
 
 ## How I use it
 
@@ -68,6 +70,7 @@ The config loads six plugins (installed automatically by opencode on first launc
 - **Status indicator** shows prefill vs decoding state in the TUI footer, a quick signal of request progress (Claude-Code style).
 - **TPS meter** shows live tokens/sec in the CLI, a quick signal of route health and model responsiveness.
 - **billion-context** handles context pruning; OpenCode built-in auto-compaction is disabled (`compaction.auto: false`) to avoid conflicts.
+- **opencode-mem** remembers across sessions: auto-capture summarizes idle sessions into local vector storage, relevant memories are injected into new prompts, and a learned user profile personalizes responses.
 - **Quota tracking** monitors provider usage via toast notifications (configured in `opencode-quota/quota-toast.json`).
 - Built-in `explore` and `general` agents are disabled in favor of the slim chain.
 
