@@ -6,8 +6,7 @@
     "@slkiser/opencode-quota",
     "opencode-tps-meter",
     "opencode-status-indicator",
-    "oh-my-opencode-slim",
-    "opencode-mem"
+    "oh-my-opencode-slim"
   ],
   "websearch": {
     "provider": "exa"
